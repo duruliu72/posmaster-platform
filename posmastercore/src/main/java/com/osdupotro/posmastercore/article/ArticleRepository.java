@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
@@ -12,7 +13,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 class ArticleRepository {
 
-    private static final String COLUMNS = "id, title, content, author, version, created_at, updated_at";
+    private static final String COLUMNS = "id, uuid, title, content, author, version, created_at, updated_at";
 
     private final JdbcClient jdbcClient;
 
@@ -22,7 +23,7 @@ class ArticleRepository {
 
     List<ArticleSummary> findSummaries(int limit, long offset) {
         return jdbcClient.sql("""
-                        SELECT a.id, a.title, a.author, a.version, a.created_at, a.updated_at,
+                        SELECT a.id, a.uuid, a.title, a.author, a.version, a.created_at, a.updated_at,
                                (SELECT COUNT(*) FROM child_articles c WHERE c.article_id = a.id) AS child_count
                         FROM articles a
                         ORDER BY a.id DESC
@@ -32,6 +33,7 @@ class ArticleRepository {
                 .param("offset", offset)
                 .query((rs, rowNum) -> new ArticleSummary(
                         rs.getLong("id"),
+                        rs.getObject("uuid", UUID.class),
                         rs.getString("title"),
                         rs.getString("author"),
                         rs.getInt("child_count"),
@@ -99,6 +101,7 @@ class ArticleRepository {
     private static Article mapRow(ResultSet rs, int rowNum) throws SQLException {
         return new Article(
                 rs.getLong("id"),
+                rs.getObject("uuid", UUID.class),
                 rs.getString("title"),
                 rs.getString("content"),
                 rs.getString("author"),

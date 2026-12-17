@@ -1,12 +1,15 @@
 package com.osdupotro.posmastercore.article;
 
 import java.time.OffsetDateTime;
+import java.util.UUID;
 
 /** An article as stored in the {@code articles} table. 
  */
 final class Article {
 
     private final long id;
+
+    private final UUID uuid;
 
     private final String title;
 
@@ -22,6 +25,7 @@ final class Article {
 
     Article(
             long id,
+            UUID uuid,
             String title,
             String content,
             String author,
@@ -29,6 +33,7 @@ final class Article {
             OffsetDateTime createdAt,
             OffsetDateTime updatedAt) {
         this.id = id;
+        this.uuid = uuid;
         this.title = title;
         this.content = content;
         this.author = author;
@@ -39,6 +44,10 @@ final class Article {
 
     public long getId() {
         return id;
+    }
+
+    public UUID getUuid() {
+        return uuid;
     }
 
     public String getTitle() {

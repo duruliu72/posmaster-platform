@@ -2,10 +2,13 @@ package com.osdupotro.posmastercore.article;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.UUID;
 
 public final class ArticleResponse {
 
     private final long id;
+
+    private final UUID uuid;
 
     private final String title;
 
@@ -23,6 +26,7 @@ public final class ArticleResponse {
 
     public ArticleResponse(
             long id,
+            UUID uuid,
             String title,
             String content,
             String author,
@@ -31,6 +35,7 @@ public final class ArticleResponse {
             OffsetDateTime updatedAt,
             List<ChildArticleResponse> children) {
         this.id = id;
+        this.uuid = uuid;
         this.title = title;
         this.content = content;
         this.author = author;
@@ -42,6 +47,10 @@ public final class ArticleResponse {
 
     public long getId() {
         return id;
+    }
+
+    public UUID getUuid() {
+        return uuid;
     }
 
     public String getTitle() {
@@ -75,6 +84,7 @@ public final class ArticleResponse {
     static ArticleResponse from(Article article, List<ChildArticle> children) {
         return new ArticleResponse(
                 article.getId(),
+                article.getUuid(),
                 article.getTitle(),
                 article.getContent(),
                 article.getAuthor(),

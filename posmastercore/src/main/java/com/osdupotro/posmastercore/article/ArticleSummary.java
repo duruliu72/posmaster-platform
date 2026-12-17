@@ -1,11 +1,14 @@
 package com.osdupotro.posmastercore.article;
 
 import java.time.OffsetDateTime;
+import java.util.UUID;
 
 /** Read model for article lists: the article without its content, plus how many children it has. 
  */
 final class ArticleSummary {
     private final long id;
+
+    private final UUID uuid;
 
     private final String title;
 
@@ -21,6 +24,7 @@ final class ArticleSummary {
 
     ArticleSummary(
             long id,
+            UUID uuid,
             String title,
             String author,
             int childCount,
@@ -28,6 +32,7 @@ final class ArticleSummary {
             OffsetDateTime createdAt,
             OffsetDateTime updatedAt) {
         this.id = id;
+        this.uuid = uuid;
         this.title = title;
         this.author = author;
         this.childCount = childCount;
@@ -38,6 +43,10 @@ final class ArticleSummary {
 
     public long getId() {
         return id;
+    }
+
+    public UUID getUuid() {
+        return uuid;
     }
 
     public String getTitle() {
